@@ -1,6 +1,7 @@
 package br.cineplus.cineplus.web.controller;
 
 import cineplus.Contexto;
+import cineplus.model.Filme;
 import cineplus.model.ResumoVenda;
 import cineplus.model.Sessao;
 import java.time.LocalDate;
@@ -21,6 +22,11 @@ public class AdminController {
     public record NovoFilme(String titulo, String genero, String duracao,
                             String sala, String horario, LocalDate data) { }
     public record NovaQuantidade(int quantidade) { }
+    public record NovaSessao(int filmeId, String sala, String horario, LocalDate data) { }
+
+    public record DadosFilme(String titulo, String genero, String duracao) { }
+
+    public record DadosSessao(String sala, String horario, LocalDate data) { }
     private final Contexto ctx;
 
     public AdminController(Contexto ctx) {
@@ -44,5 +50,21 @@ public class AdminController {
     public Map<String, String> estoque(@PathVariable int idProduto, @RequestBody NovaQuantidade n) {
         ctx.estoque().definirQuantidade(idProduto, n.quantidade());
         return Map.of("mensagem", "Estque atualizado.");
+    }
+    @GetMapping("/filmes")                                 
+    public List<Filme> filmes() {
+        return ctx.sessoes().listarFilmes();
+    }
+    @PostMapping("/sessoes")                           
+    public Sessao agendar(@RequestBody NovaSessao s) {
+        return ctx.sessoes().agendarSessao(s.filmeId(), s.sala(), s.horario(), s.data());
+    }
+    @PutMapping("/filmes/{id}")                      
+    public Filme editarFilme(@PathVariable int id, @RequestBody DadosFilme f) {
+        return ctx.sessoes().editarFilme(id, f.titulo(), f.genero(), f.duracao());
+    }
+    @PutMapping("/sessoes/{id}")                       
+    public Sessao editarSessao(@PathVariable int id, @RequestBody DadosSessao s) {
+        return ctx.sessoes().editarSessao(id, s.sala(), s.horario(), s.data());
     }
 }
