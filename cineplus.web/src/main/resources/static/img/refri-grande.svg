@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Copo de refrigerante grande">
+  <rect width="120" height="120" rx="16" fill="#6c799a"/>
+  <rect x="52" y="8" width="8" height="26" rx="3" fill="#fff" transform="rotate(12 56 21)"/>
+  <rect x="30" y="30" width="60" height="10" rx="4" fill="#fff"/>
+  <path d="M34 40 H86 L80 108 H40 Z" fill="#fff"/>
+  <path d="M36.5 60 H83.5 L80 108 H40 Z" fill="#7a2b1c"/>
+  <rect x="40" y="62" width="40" height="10" fill="#fff" opacity=".15"/>
+</svg>

@@ -1,0 +1,9 @@
+# Copia esse arquivo para "cineplus.properties" (mesma pasta da execução) e preencha.
+# O arquivo cineplus.properties está no .gitignore e nao vai para o GitHub.
+
+db.url=jdbc:mysql://localhost:3306/cineplus
+db.usuario=root
+db.senha=TROQUE_AQUI
+
+admin.usuario=admin
+admin.senha=1234

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Copo de refrigerante médio">
+  <rect width="120" height="120" rx="16" fill="#6c799a"/>
+  <rect x="54" y="14" width="7" height="22" rx="3" fill="#fff" transform="rotate(10 57 25)"/>
+  <rect x="36" y="38" width="48" height="9" rx="4" fill="#fff"/>
+  <path d="M39 47 H81 L76 106 H44 Z" fill="#fff"/>
+  <path d="M40.5 64 H79.5 L76 106 H44 Z" fill="#7a2b1c"/>
+</svg>

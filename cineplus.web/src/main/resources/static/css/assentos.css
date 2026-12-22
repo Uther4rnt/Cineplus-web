@@ -1,0 +1,107 @@
+[hidden] { display: none !important; }
+
+.sala { padding: 20px 16px 16px; }
+.tela {
+  width: min(70%, 520px);
+  margin: 0 auto 26px;
+  padding: 6px 0;
+  text-align: center;
+  font-size: 0.8rem;
+  letter-spacing: 0.4em;
+  color: var(--texto-suave);
+  border-top: 4px solid var(--placeholder);
+  border-radius: 50% 50% 0 0 / 14px 14px 0 0;
+  background: linear-gradient(#1b1e29, transparent);
+}
+.rolagem { overflow-x: auto; padding-bottom: 6px; }
+.mapa {
+  display: grid;
+  gap: 10px;
+  width: max-content;
+  margin: 0 auto;
+}
+.fila { display: flex; align-items: center; gap: 8px; }
+.fila__letra {
+  width: 28px;
+  text-align: center;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+.corredor { width: 22px; flex: none; }
+.assento {
+  --tam: 38px;
+  width: var(--tam);
+  height: var(--tam);
+  flex: none;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background: var(--verde);
+  color: #fff;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s, background 0.15s;
+}
+.assento:hover:not(:disabled) { transform: scale(1.1); }
+.assento:disabled { cursor: not-allowed; }
+.assento[data-estado="ocupado"] { background: var(--vermelho); opacity: 0.85; }
+.assento[data-estado="selecionado"] {
+  background: var(--azul-claro);
+  border-color: #fff;
+  box-shadow: 0 0 0 2px var(--azul-claro);
+}
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  font-size: 0.95rem;
+}
+.legenda li { display: flex; align-items: center; gap: 8px; }
+.amostra {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  font-size: 0.7rem;
+  color: #fff;
+}
+.amostra--livre { background: var(--verde); }
+.amostra--ocupado { background: var(--vermelho); }
+.amostra--selecionado { background: var(--azul-claro); border-color: #fff; }
+
+.rodape-compra {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 14px;
+  padding: 16px 20px;
+}
+.rodape-compra__dados { display: grid; gap: 4px; min-width: 0; }
+.rodape-compra__dados .mensagem { margin-top: 6px; }
+.rodape-compra .botao { min-width: 200px; }
+
+@media (max-width: 640px) {
+  .assento { --tam: 28px; font-size: 0.72rem; }
+  .fila { gap: 5px; }
+  .fila__letra { width: 20px; }
+  .corredor { width: 12px; }
+  .mapa { gap: 7px; }
+  .rodape-compra { flex-direction: column; align-items: stretch; }
+}
+@media (max-width: 420px) {
+  .sala { padding: 16px 8px 12px; }
+  .assento { --tam: 24px; font-size: 0.68rem; }
+  .fila { gap: 4px; }
+  .fila__letra { width: 16px; font-size: 0.8rem; }
+  .corredor { width: 10px; }
+  .mapa { gap: 6px; }
+}

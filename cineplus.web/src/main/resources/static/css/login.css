@@ -1,0 +1,54 @@
+.login {
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 32px 24px 40px;
+}
+
+.login__marca {
+  text-align: center;
+  font-size: clamp(2.6rem, 9vw, 4.2rem);
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+.login__subtitulo {
+  margin: 4px 0 34px;
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 300;
+}
+
+.grupo { margin-bottom: 14px; }
+.rotulo-centro { display: block; margin-bottom: 8px; text-align: center; }
+
+.campo-senha { position: relative; }
+.campo-senha .campo { padding-right: 92px; }
+.mostrar {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  padding: 6px 12px;
+  background: transparent;
+  color: var(--texto-suave);
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.mostrar:hover { color: var(--texto); border-color: #4a4a52; }
+
+.login .mensagem { margin: 6px 0 0; }
+
+.acoes {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 30px;
+}
+.acoes .botao { flex: 0 1 180px; }
+
+.voltar { margin-top: 26px; text-align: center; }
+.voltar a { color: var(--texto-suave); }
+.voltar a:hover { color: var(--texto); }

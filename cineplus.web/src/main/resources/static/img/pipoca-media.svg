@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Balde de pipoca médio">
+  <rect width="120" height="120" rx="16" fill="#6c799a"/>
+  <g fill="#fff6d6" stroke="#e8c76a" stroke-width="2">
+    <circle cx="44" cy="50" r="12"/><circle cx="62" cy="42" r="13"/><circle cx="78" cy="52" r="11"/>
+  </g>
+  <path d="M34 58 H88 L81 106 H41 Z" fill="#fff"/>
+  <path d="M45 58 L48 106 H55 L52 58 Z M60 58 V106 H66 V58 Z M77 58 L73 106 H79 L83 58 Z" fill="#c8323c"/>
+</svg>

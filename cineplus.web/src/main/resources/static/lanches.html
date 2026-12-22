@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cineplus - Lanches e pagamento</title>
+  <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/lanches.css">
+</head>
+<body>
+  <div class="pagina">
+
+    <header class="topo">
+      <a class="botao" id="voltar" href="index.html">&lt; Voltar</a>
+      <div class="topo__titulo" id="titulo-compra" aria-live="polite">Carregando...</div>
+    </header>
+
+    <main>
+      <p class="mensagem mensagem--erro" id="erro-pagina" role="alert" hidden></p>
+
+      <div id="area-compra" hidden>
+        <h1 class="titulo-secao">Selecione o lanche <span class="opcional">(opcional)</span></h1>
+
+        <div class="compra">
+          <ul class="lista-lanches" id="lista-lanches"></ul>
+
+          <aside class="lateral" aria-label="Resumo e pagamento">
+            <section class="caixa" aria-labelledby="titulo-resumo">
+              <h2 class="pilula" id="titulo-resumo">Resumo da compra:</h2>
+              <p class="resumo-curto" id="resumo-curto"></p>
+              <ul class="resumo-itens" id="resumo-itens"></ul>
+              <p class="total">Valor total a pagar: <strong id="total">R$ 0,00</strong></p>
+            </section>
+
+            <fieldset class="caixa pagamento" id="grupo-pagamento">
+              <legend>Selecione a forma de pagamento:</legend>
+              <div id="formas"></div>
+            </fieldset>
+          </aside>
+        </div>
+
+        <div class="rodape-acoes">
+          <p class="mensagem" id="mensagem" role="alert"></p>
+          <button class="botao" id="btn-finalizar" type="button">Finalizar</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/regras.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/lanches.js"></script>
+</body>
+</html>

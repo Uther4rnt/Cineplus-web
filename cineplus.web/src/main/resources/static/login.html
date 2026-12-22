@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cineplus - Entrar como administrador</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+  <main class="login">
+    <h1 class="login__marca">CINEPLUS</h1>
+    <p class="login__subtitulo">Entrar como ADM</p>
+
+    <form id="form-login" novalidate>
+      <div class="grupo">
+        <label class="rotulo-centro" for="usuario">Usuário</label>
+        <input class="campo campo--quadrado" id="usuario" name="usuario" type="text" autocomplete="username" maxlength="50" aria-describedby="erro-usuario">
+        <p class="erro-campo" id="erro-usuario" role="alert"></p>
+      </div>
+
+      <div class="grupo">
+        <label class="rotulo-centro" for="senha">Senha</label>
+        <div class="campo-senha">
+          <input class="campo campo--quadrado" id="senha" name="senha" type="password" autocomplete="current-password" maxlength="72" aria-describedby="erro-senha">
+          <button class="mostrar" id="btn-mostrar" type="button" aria-pressed="false">Mostrar</button>
+        </div>
+        <p class="erro-campo" id="erro-senha" role="alert"></p>
+      </div>
+
+      <p class="mensagem" id="mensagem" role="alert"></p>
+
+      <div class="acoes">
+        <button class="botao" id="btn-limpar" type="button">Limpar</button>
+        <button class="botao" id="btn-entrar" type="submit">Entrar</button>
+      </div>
+    </form>
+
+    <p class="voltar"><a href="index.html">&lt; Voltar para os filmes</a></p>
+  </main>
+
+  <script src="js/regras.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cineplus - Administrador</title>
+  <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <div class="pagina" id="conteudo" hidden>
+
+    <header class="topo topo--admin">
+      <div class="topo--admin__linha">
+        <h1 class="admin-titulo">Administrador</h1>
+        <div class="topo--admin__sair">
+          <a class="botao botao--secundario botao--pequeno" href="index.html">Ir para a venda</a>
+          <button class="botao botao--secundario botao--pequeno" id="btn-sair" type="button">Sair</button>
+        </div>
+      </div>
+      <div class="topo--admin__acoes">
+        <button class="botao" id="btn-cadastrar" type="button">Cadastrar Filme</button>
+        <button class="botao" id="btn-agendar" type="button">Agendar Sessão</button>
+        <button class="botao" id="btn-estoque" type="button">Controle de Estoque</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="abas" role="tablist" aria-label="Áreas do administrador">
+        <button class="aba" role="tab" id="aba-vendas" aria-controls="painel-vendas" aria-selected="true" type="button">Vendas</button>
+        <button class="aba" role="tab" id="aba-sessoes" aria-controls="painel-sessoes" aria-selected="false" tabindex="-1" type="button">Sessões</button>
+        <button class="aba" role="tab" id="aba-estoque" aria-controls="painel-estoque" aria-selected="false" tabindex="-1" type="button">Estoque</button>
+      </div>
+
+      <p class="mensagem" id="mensagem" role="alert"></p>
+
+      <section class="painel-aba" id="painel-vendas" role="tabpanel" aria-labelledby="aba-vendas">
+        <p class="resumo-aba" id="resumo-vendas"></p>
+        <div class="tabela-rolagem" id="tabela-vendas"></div>
+      </section>
+
+      <section class="painel-aba" id="painel-sessoes" role="tabpanel" aria-labelledby="aba-sessoes" hidden>
+        <p class="resumo-aba" id="resumo-sessoes"></p>
+        <div class="tabela-rolagem" id="tabela-sessoes"></div>
+      </section>
+
+      <section class="painel-aba" id="painel-estoque" role="tabpanel" aria-labelledby="aba-estoque" hidden>
+        <p class="resumo-aba" id="resumo-estoque"></p>
+        <div class="tabela-rolagem" id="tabela-estoque"></div>
+      </section>
+
+  <dialog id="dlg-filme" aria-labelledby="dlg-filme-titulo">
+    <form id="form-filme" novalidate>
+      <h2 id="dlg-filme-titulo">Cadastrar filme</h2>
+      <div class="grupo">
+        <label class="rotulo" for="f-titulo">Título</label>
+        <input class="campo campo--quadrado" id="f-titulo" name="titulo" type="text" maxlength="100">
+        <p class="erro-campo" data-para="titulo"></p>
+      </div>
+      <div class="grupo">
+        <label class="rotulo" for="f-genero">Gênero</label>
+        <input class="campo campo--quadrado" id="f-genero" name="genero" type="text" maxlength="45">
+        <p class="erro-campo" data-para="genero"></p>
+      </div>
+      <div class="grupo">
+        <label class="rotulo" for="f-duracao">Duração (minutos)</label>
+        <input class="campo campo--quadrado" id="f-duracao" name="duracao" type="text" inputmode="numeric">
+        <p class="erro-campo" data-para="duracao"></p>
+      </div>
+      <div class="linha-campos">
+        <div class="grupo">
+          <label class="rotulo" for="f-sala">Sala</label>
+          <select class="campo campo--quadrado" id="f-sala" name="sala"></select>
+          <p class="erro-campo" data-para="sala"></p>
+        </div>
+        <div class="grupo">
+          <label class="rotulo" for="f-data">Data da 1ª sessão</label>
+          <input class="campo campo--quadrado" id="f-data" name="data" type="date">
+          <p class="erro-campo" data-para="data"></p>
+        </div>
+        <div class="grupo">
+          <label class="rotulo" for="f-horario">Horário</label>
+          <select class="campo campo--quadrado" id="f-horario" name="horario"></select>
+          <p class="erro-campo" data-para="horario"></p>
+        </div>
+      </div>
+       <p class="mensagem" role="alert" data-msg-form></p>
+      <div class="acoes">
+        <button class="botao botao--secundario" type="button" data-fechar>Cancelar</button>
+        <button class="botao" type="submit">Cadastrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-sessao" aria-labelledby="dlg-sessao-titulo">
+    <form id="form-sessao" novalidate>
+      <h2 id="dlg-sessao-titulo">Agendar sessão</h2>
+      <div class="grupo">
+        <label class="rotulo" for="s-filme">Filme</label>
+        <select class="campo campo--quadrado" id="s-filme" name="filmeId"></select>
+        <p class="erro-campo" data-para="filme"></p>
+      </div>
+      <div class="linha-campos">
+        <div class="grupo">
+          <label class="rotulo" for="s-sala">Sala</label>
+          <select class="campo campo--quadrado" id="s-sala" name="sala"></select>
+          <p class="erro-campo" data-para="sala"></p>
+        </div>
+        <div class="grupo">
+          <label class="rotulo" for="s-data">Data</label>
+          <input class="campo campo--quadrado" id="s-data" name="data" type="date">
+          <p class="erro-campo" data-para="data"></p>
+        </div>
+        <div class="grupo">
+          <label class="rotulo" for="s-horario">Horário</label>
+          <select class="campo campo--quadrado" id="s-horario" name="horario"></select>
+          <p class="erro-campo" data-para="horario"></p>
+        </div>
+      </div>
+      <p class="mensagem" role="alert" data-msg-form></p>
+      <div class="acoes">
+        <button class="botao botao--secundario" type="button" data-fechar>Cancelar</button>
+        <button class="botao" type="submit">Agendar</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="dlg-estoque" aria-labelledby="dlg-estoque-titulo">
+    <form id="form-estoque" novalidate>
+      <h2 id="dlg-estoque-titulo">Editar quantidade</h2>
+      <p id="dlg-estoque-produto" class="dlg-texto"></p>
+      <div class="grupo">
+        <label class="rotulo" for="e-quantidade">Nova quantidade em estoque</label>
+        <input class="campo campo--quadrado" id="e-quantidade" name="quantidade" type="text" inputmode="numeric">
+        <p class="erro-campo" data-para="quantidade"></p>
+      </div>
+      <div class="acoes">
+        <button class="botao botao--secundario" type="button" data-fechar>Cancelar</button>
+        <button class="botao" type="submit">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="dlg-editar" aria-labelledby="dlg-editar-titulo">
+    <form id="form-editar" novalidate>
+      <h2 id="dlg-editar-titulo">Editar filme e sessão</h2>
+      <p class="dlg-texto">Título, gênero e duração valem para todas as sessões do filme.</p>
+      <div class="grupo">
+        <label class="rotulo" for="ed-titulo">Título</label>
+        <input class="campo campo--quadrado" id="ed-titulo" name="titulo" type="text" maxlength="100">
+        <p class="erro-campo" data-para="titulo"></p>
+      </div>
+      <div class="grupo">
+        <label class="rotulo" for="ed-genero">Gênero</label>
+        <input class="campo campo--quadrado" id="ed-genero" name="genero" type="text" maxlength="45">
+        <p class="erro-campo" data-para="genero"></p>
+      </div>
+      <div class="grupo">
+        <label class="rotulo" for="ed-duracao">Duração (minutos)</label>
+        <input class="campo campo--quadrado" id="ed-duracao" name="duracao" type="text" inputmode="numeric">
+        <p class="erro-campo" data-para="duracao"></p>
+      </div>
+      <div class="linha-campos">
+        <div class="grupo">
+          <label class="rotulo" for="ed-sala">Sala</label>
+          <select class="campo campo--quadrado" id="ed-sala" name="sala"></select>
+          <p class="erro-campo" data-para="sala"></p>
+        </div>
+        <div class="grupo">
+          <label class="rotulo" for="ed-data">Data</label>
+          <input class="campo campo--quadrado" id="ed-data" name="data" type="date">
+          <p class="erro-campo" data-para="data"></p>
+        </div>
+        <div class="grupo">
+          <label class="rotulo" for="ed-horario">Horário</label>
+          <select class="campo campo--quadrado" id="ed-horario" name="horario"></select>
+          <p class="erro-campo" data-para="horario"></p>
+        </div>
+      </div>
+      <p class="mensagem" role="alert" data-msg-form></p>
+      <div class="acoes">
+        <button class="botao botao--secundario" type="button" data-fechar>Cancelar</button>
+        <button class="botao" type="submit">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="dlg-confirmar" aria-labelledby="dlg-confirmar-titulo">
+    <h2 id="dlg-confirmar-titulo">Confirmar</h2>
+    <p id="dlg-confirmar-texto" class="dlg-texto"></p>
+    <div class="acoes">
+      <button class="botao botao--secundario" type="button" id="dlg-confirmar-nao">Voltar</button>
+      <button class="botao botao--perigo" type="button" id="dlg-confirmar-sim">Confirmar</button>
+    </div>
+  </dialog>
+
+  <script src="js/regras.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

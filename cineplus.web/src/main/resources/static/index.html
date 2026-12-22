@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cineplus - Filmes em cartaz</title>
+  <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+  <div class="pagina">
+
+    <header class="topo">
+      <a class="marca" href="index.html" aria-label="Cineplus - página inicial">
+        <img class="marca__logo" src="img/logo.svg" alt="" width="64" height="64">
+        <span class="marca__nome">CINEPLUS</span>
+      </a>
+      <a class="botao" href="login.html">Entrar como ADM</a>
+    </header>
+
+    <form class="filtros" id="filtros" role="search" aria-label="Filtrar filmes">
+      <span class="filtros__titulo">FILTRAR FILMES:</span>
+      <div class="filtros__campo">
+        <label class="so-leitor-de-tela" for="filtro-genero">Gênero</label>
+        <select class="campo" id="filtro-genero"></select>
+      </div>
+      <div class="filtros__campo">
+        <label class="so-leitor-de-tela" for="filtro-data">Data</label>
+        <select class="campo" id="filtro-data"></select>
+      </div>
+      <div class="filtros__campo">
+        <label class="so-leitor-de-tela" for="filtro-busca">Pesquisar filme</label>
+        <input class="campo" id="filtro-busca" type="search" placeholder="Pesquisar" autocomplete="off">
+      </div>
+    </form>
+
+    <main class="vitrine">
+      <section aria-labelledby="titulo-lista">
+        <h1 class="so-leitor-de-tela" id="titulo-lista">Sessões disponíveis</h1>
+        <p class="contagem" id="contagem" aria-live="polite"></p>
+        <ul class="lista-sessoes" id="lista-sessoes"></ul>
+      </section>
+
+      <aside class="painel painel-selecao" aria-labelledby="titulo-selecao">
+        <h2 id="titulo-selecao">Selecione um Filme</h2>
+
+        <div class="par">
+          <span class="par__rotulo">Filme:</span>
+          <span class="par__valor" id="sel-filme">-</span>
+        </div>
+        <div class="par">
+          <span class="par__rotulo">Sessão:</span>
+          <span class="par__valor" id="sel-sessao">-</span>
+        </div>
+        <div class="par">
+          <span class="par__rotulo">Ingresso:</span>
+          <span class="par__valor" id="sel-ingresso">-</span>
+        </div>
+
+        <p class="mensagem" id="mensagem" role="alert"></p>
+
+        <button class="botao botao--grande" id="btn-assentos" type="button" disabled>Selecionar assento</button>
+        <button class="botao botao--secundario" id="btn-lanches" type="button">Comprar apenas lanches</button>
+      </aside>
+    </main>
+  </div>
+
+  <script src="js/regras.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

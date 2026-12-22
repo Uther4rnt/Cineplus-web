@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cineplus - Seleção de assentos</title>
+  <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/assentos.css">
+</head>
+<body>
+  <div class="pagina">
+
+    <header class="topo">
+      <a class="botao" href="index.html">&lt; Voltar para filmes</a>
+      <div class="topo__titulo" id="titulo-sessao" aria-live="polite">Carregando sessão...</div>
+    </header>
+
+    <main>
+      <h1 class="titulo-secao">Selecione o assento</h1>
+
+      <p class="mensagem mensagem--erro" id="erro-sessao" role="alert" hidden></p>
+
+      <section class="painel sala" id="area-sala" aria-label="Mapa de assentos" hidden>
+        <div class="tela" aria-hidden="true">TELA</div>
+        <div class="rolagem">
+          <div class="mapa" id="mapa" role="group" aria-label="Assentos da sala. Use as setas do teclado para se mover."></div>
+        </div>
+        <ul class="legenda" aria-label="Legenda">
+          <li><span class="amostra amostra--livre" aria-hidden="true"></span> Livre (verde)</li>
+          <li><span class="amostra amostra--ocupado" aria-hidden="true">✕</span> Ocupado (vermelho)</li>
+          <li><span class="amostra amostra--selecionado" aria-hidden="true"></span> Selecionado (azul)</li>
+        </ul>
+      </section>
+
+      <section class="painel rodape-compra" id="area-resumo" aria-label="Resumo dos assentos" hidden>
+        <div class="rodape-compra__dados">
+          <p>Assento(s) selecionados: <strong id="selecionados">-</strong></p>
+          <p>Subtotal de ingressos: <strong id="subtotal">R$ 0,00</strong></p>
+          <p class="mensagem" id="mensagem" role="alert"></p>
+        </div>
+        <button class="botao" id="btn-lanches" type="button">Lanches &gt;</button>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/regras.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/assentos.js"></script>
+</body>
+</html>

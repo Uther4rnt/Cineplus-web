@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Balde de pipoca grande">
+  <rect width="120" height="120" rx="16" fill="#6c799a"/>
+  <g fill="#fff6d6" stroke="#e8c76a" stroke-width="2">
+    <circle cx="36" cy="42" r="13"/><circle cx="54" cy="32" r="14"/><circle cx="74" cy="34" r="14"/><circle cx="88" cy="46" r="12"/><circle cx="62" cy="48" r="13"/>
+  </g>
+  <path d="M28 52 H92 L84 108 H36 Z" fill="#fff"/>
+  <path d="M40 52 L44 108 H52 L48 52 Z M60 52 V108 H68 V52 Z M80 52 L76 108 H84 L88 52 Z" fill="#c8323c"/>
+</svg>

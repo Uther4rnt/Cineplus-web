@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cineplus - Transação aprovada</title>
+  <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/confirmacao.css">
+</head>
+<body>
+  <div class="pagina pagina--estreita">
+
+    <header class="topo topo--simples">
+      <a class="marca" href="index.html" aria-label="Cineplus - página inicial">
+        <img class="marca__logo" src="img/logo.svg" alt="" width="64" height="64">
+        <span class="marca__nome">CINEPLUS</span>
+      </a>
+    </header>
+
+    <main class="tela-aprovada">
+      <p class="mensagem mensagem--erro" id="erro-pagina" role="alert" hidden></p>
+
+      <section id="area-venda" hidden>
+        <h1 class="aprovada">Transação aprovada!</h1>
+        <p class="id-venda">ID: <strong id="id-venda">00000000</strong></p>
+
+        <dl class="detalhes" id="detalhes"></dl>
+
+        <figure class="qr">
+          <figcaption>QR Code:</figcaption>
+          <img id="qr-imagem" alt="QR Code da compra" width="220" height="220">
+          <p class="qr__nota" id="qr-nota"></p>
+        </figure>
+
+        <div class="acoes">
+          <button class="botao" id="btn-imprimir" type="button">Imprimir ingressos</button>
+          <a class="botao" href="index.html" id="btn-finalizar">Finalizar atendimento</a>
+        </div>
+        <p class="mensagem" id="aviso-sem-ingresso" hidden>Esta compra tem apenas lanches: não há ingressos para imprimir.</p>
+      </section>
+    </main>
+
+    <section class="ingressos-impressao" id="ingressos-impressao" aria-hidden="true"></section>
+  </div>
+
+  <script src="js/vendor/qrcode.js"></script>
+  <script src="js/regras.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/confirmacao.js"></script>
+</body>
+</html>
