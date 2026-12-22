@@ -1,0 +1,18 @@
+# Build
+target/
+dist/
+build/
+
+# NetBeans / IDEs
+nbproject/private/
+nbbuild/
+.idea/
+*.iml
+.vscode/
+
+# Configuração local com senhas (NUNCA versionar)
+cineplus.properties
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
