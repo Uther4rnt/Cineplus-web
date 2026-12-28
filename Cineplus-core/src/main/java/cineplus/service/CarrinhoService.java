@@ -47,6 +47,7 @@ public class CarrinhoService {
         if (carrinho.getSessao() == null) {
             throw new NegocioException("Selecione uma sessão antes de escolher assentos.");
         }
+        assentos.validarExiste(carrinho.getSessao(), assento);
         if (carrinho.contemAssento(assento)) {
             return;
         }
@@ -56,7 +57,7 @@ public class CarrinhoService {
         assentos.validarDisponivel(carrinho.getSessao().id(), assento);
         carrinho.adicionarAssento(assento);
     }
-
+    
     public void liberarAssento(Carrinho carrinho, Assento assento) {
         carrinho.removerAssento(assento);
     }

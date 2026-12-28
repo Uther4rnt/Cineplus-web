@@ -15,6 +15,7 @@ import cineplus.model.ItemVenda;
 import cineplus.model.Produto;
 import cineplus.model.ResumoPreco;
 import cineplus.model.ResumoVenda;
+import cineplus.model.Sala;
 import cineplus.model.Sessao;
 import cineplus.model.Venda;
 import cineplus.service.AutenticacaoService;
@@ -46,6 +47,7 @@ public class Main {
         testarAssento();
         testarPreco();
         testarCarrinho();
+        testarAssentosDaSala();
         testarVenda();
         testarRelatorio();
         testarSessoes();
@@ -128,6 +130,38 @@ public class Main {
         V.esperaNegocio("sessão inexistente", "não encontrada", () -> ctx.carrinhos().novoCarrinho(999));
     }
 
+    private static void testarAssentosDaSala() {
+        System.out.println("\n== Assentos que existem na sala ==");
+        V.verificar("sala de 50 lugares: E10 existe", Sala.temAssento(2, Assento.parse("E10")));
+        V.verificar("sala de 50 lugares: F1 não existe", !Sala.temAssento(2, Assento.parse("F1")));
+        V.verificar("sala de 50 lugares: A11 não existe", !Sala.temAssento(2, Assento.parse("A11")));
+        V.verificar("sala de 60 lugares: F10 existe", Sala.temAssento(3, Assento.parse("F10")));
+        V.verificar("sala de 40 lugares: D10 existe e E1 não", Sala.temAssento(4, Assento.parse("D10"))
+            && !Sala.temAssento(4, Assento.parse("E1")));
+        V.verificar("sala que não existe não tem assentos", !Sala.temAssento(9, Assento.parse("A1")));
+
+        BancoEmMemoria banco = bancoPadrao(); 
+        Contexto ctx = novoContexto(banco, new TransacaoEmMemoria());
+        int idSessao = idDaSessaoPadrao(banco);
+        Carrinho carrinho = ctx.carrinhos().novoCarrinho(idSessao);
+
+        V.esperaNegocio("Z99 é recusado ao escolher o assento", "O assento Z99 não existe na Sala 02.",
+            () -> ctx.carrinhos().selecionarAssento(carrinho, Assento.parse("Z99")));
+        V.esperaNegocio("A11 (número fora da fila) é recusado", "não existe",
+            () -> ctx.carrinhos().selecionarAssento(carrinho, Assento.parse("A11")));
+        V.esperaNegocio("F1 (fila fora da sala) é recusado", "não existe",
+            () -> ctx.carrinhos().selecionarAssento(carrinho, Assento.parse("F1")));
+        V.igual("nenhum assento inexistente entrou no carrinho", 0, carrinho.getAssentos().size());
+
+        ctx.carrinhos().selecionarAssento(carrinho, Assento.parse("E10"));
+        V.igual("E10 (último lugar da sala) é aceito", 1, carrinho.getAssentos().size());
+
+        Carrinho montadoPorFora = ctx.carrinhos().novoCarrinho(idSessao);
+        montadoPorFora.adicionarAssento(Assento.parse("Z99"));
+        V.esperaNegocio("finalizar com assento inexistente é recusado", "não existe na Sala 02",
+            () -> ctx.vendas().finalizar(montadoPorFora, FormaPagamento.PIX));
+        V.igual("a venda recusada não gravou nada", 0, banco.vendas().size());
+    }
     private static void testarVenda() {
         System.out.println("\n== Venda ==");
         BancoEmMemoria banco = bancoPadrao();

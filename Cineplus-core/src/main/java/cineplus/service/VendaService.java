@@ -67,6 +67,7 @@ public class VendaService {
             throw new NegocioException("Esta sessão já começou; a venda de ingressos foi encerrada.");
         }
         for (Assento assento : carrinho.getAssentos()) {
+            assentos.validarExiste(carrinho.getSessao(), assento);
             assentos.validarDisponivel(carrinho.getSessao().id(), assento);
         }
         for (ItemVenda item : carrinho.getItens()) {
